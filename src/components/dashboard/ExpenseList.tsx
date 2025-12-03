@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { createClient } from "@/src/lib/supabase/client";
 import { formatRupiah } from "@/src/utils/formatRupiah";
 import { formatDate } from "@/src/utils/formatDate";
+import Link from "next/link";
 
 const CATEGORY_CONFIG = {
   Food: {
@@ -122,7 +123,7 @@ export default function ExpenseList() {
             Recent Expenses
           </h3>
           <Button variant="outline" className="text-blue-600 border-blue-200">
-            View All
+            <Link href="/expenses">View All</Link>
           </Button>
         </div>
 
@@ -149,9 +150,11 @@ export default function ExpenseList() {
                   </div>
 
                   <div className="flex-1 min-w-0">
-                    <h4 className="font-semibold text-gray-900 text-sm sm:text-base truncate">
-                      {expense.merchant_name}
-                    </h4>
+                    <Link href={`/expenses/${expense.id}`}>
+                      <h4 className="font-semibold text-gray-900 text-sm sm:text-base truncate">
+                        {expense.merchant_name}
+                      </h4>
+                    </Link>
 
                     <div className="flex flex-wrap items-center gap-1 sm:gap-2 mt-1">
                       <span

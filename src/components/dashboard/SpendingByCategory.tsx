@@ -1,6 +1,53 @@
+"use client";
+import { useEffect, useState } from "react";
 import { Card, CardContent } from "../ui/card";
+import { createClient } from "@/src/lib/supabase/client";
+import { formatRupiah } from "@/src/utils/formatRupiah";
+
+type CategoryChart = {
+  category_name: string;
+  total_spent: number;
+  percentage: number;
+  category_color: string;
+};
 
 function SpendingByCategory() {
+  const supabase = createClient();
+  const [chartData, setChartData] = useState<CategoryChart[]>([]);
+
+  useEffect(() => {
+    const loadSpend = async () => {
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+
+      if (!user) return;
+
+      const { data, error } = await supabase.rpc("get_category_analytics", {
+        user_id_input: user.id,
+      });
+
+      const totalAll = data.reduce(
+        (sum: number, item: any) => sum + Number(item.total_spent),
+        0
+      );
+
+      const formatCategory: CategoryChart = data.map(
+        (category: CategoryChart) => ({
+          category_name: category.category_name,
+          total_spent: category.total_spent,
+          category_color: category.category_color,
+          percentage:
+            totalAll === 0
+              ? 0
+              : Number((category.total_spent / totalAll) * 100),
+        })
+      );
+
+      setChartData(formatCategory as unknown as CategoryChart[]);
+    };
+    loadSpend();
+  }, []);
   return (
     <div>
       <Card className="shadow-md border-gray-200">
@@ -9,49 +56,23 @@ function SpendingByCategory() {
             Spending by Category
           </h3>
           <div className="space-y-4">
-            {[
-              {
-                name: "Food & Dining",
-                amount: 324.5,
-                percentage: 35,
-                color: "bg-blue-500",
-              },
-              {
-                name: "Transportation",
-                amount: 156.3,
-                percentage: 17,
-                color: "bg-green-500",
-              },
-              {
-                name: "Shopping",
-                amount: 278.9,
-                percentage: 30,
-                color: "bg-purple-500",
-              },
-              {
-                name: "Entertainment",
-                amount: 87.4,
-                percentage: 9,
-                color: "bg-yellow-500",
-              },
-              {
-                name: "Bills & Utilities",
-                amount: 120.0,
-                percentage: 13,
-                color: "bg-red-500",
-              },
-            ].map((category) => (
-              <div key={category.name} className="space-y-2">
+            {chartData.map((category) => (
+              <div key={category.category_name} className="space-y-2">
                 <div className="flex justify-between text-sm">
-                  <span className="text-gray-700">{category.name}</span>
+                  <span className="text-gray-700">
+                    {category.category_name}
+                  </span>
                   <span className="font-medium text-gray-900">
-                    ${category.amount.toFixed(2)}
+                    {formatRupiah(category.total_spent)}
                   </span>
                 </div>
                 <div className="w-full bg-gray-200 rounded-full h-2">
                   <div
-                    className={`h-2 rounded-full ${category.color}`}
-                    style={{ width: `${category.percentage}%` }}
+                    className={`h-2 rounded-full`}
+                    style={{
+                      width: `${category.percentage}%`,
+                      backgroundColor: category.category_color,
+                    }}
                   />
                 </div>
               </div>

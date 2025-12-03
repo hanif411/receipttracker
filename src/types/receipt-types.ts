@@ -24,9 +24,20 @@ export interface ExpenseRecord {
   merchant_name: string;
   total_amount: number;
   date: string;
-  category_id: number | null;
+  category_id: number;
   notes: string | null;
   categories: {
     name: string;
+    color: string;
   } | null;
+  expense_items: [
+    {
+      id: number;
+      expense_id: string;
+      name: string;
+      price: number;
+      quantity: number;
+      total: number;
+    }
+  ];
 }
