@@ -48,8 +48,8 @@ export default function LandingPage() {
             reverse={true}
           />
           <FeatureDetailSection
-            title="The whole picture in one place."
-            description="One report to give a clear view on your spending patterns. Understand where your money comes and goes with easy-to-read graphs."
+            title="Pantau semua pengeluaranmu"
+            description="Satu report grafik untuk memantau sejauh mana pengeluaranmu, agar mudah kamu tracking dan kamu kelola budget pengeluaranmu"
             imageSrc="https://moneylover.me/img/details/REPORT@4x.png"
             imageAlt="App Screenshot Budgeting"
             reverse={false}

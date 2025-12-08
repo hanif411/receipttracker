@@ -48,6 +48,7 @@ export default function ReceiptScanner({
     setSelectedFile(file);
     setIsProcessing(true);
     setError(null);
+    setActiveTab("review");
 
     const url = URL.createObjectURL(file);
     setPreviewUrl(url);
@@ -240,7 +241,6 @@ export default function ReceiptScanner({
             <TabsTrigger value="review">Review</TabsTrigger>
           </TabsList>
 
-          {/* Upload Tab */}
           <TabsContent value="upload" className="space-y-4">
             <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-blue-500 transition-colors">
               <div className="flex flex-col items-center justify-center gap-4">

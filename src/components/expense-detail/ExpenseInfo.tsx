@@ -1,4 +1,3 @@
-// components/expense-detail/ExpenseInfo.tsx
 import { Calendar, Tag, MapPin, FileText, ShoppingBag } from "lucide-react";
 import { Card, CardContent } from "@/src/components/ui/card";
 import { Badge } from "@/src/components/ui/badge";
@@ -47,8 +46,6 @@ export default function ExpenseInfo({ expenseId }: ExpenseInfoProps) {
             {expense?.categories?.name || "Uncategorized"}
           </div>
         </div>
-
-        {/* Amount Display */}
         <div className="mb-8 p-4 bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl">
           <div className="flex items-center justify-between">
             <div>
@@ -67,7 +64,6 @@ export default function ExpenseInfo({ expenseId }: ExpenseInfoProps) {
           </div>
         </div>
 
-        {/* Details Grid */}
         <div className="space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <DetailItem
@@ -93,8 +89,6 @@ export default function ExpenseInfo({ expenseId }: ExpenseInfoProps) {
               </p>
             </div>
           )}
-
-          {/* Items Section */}
           <div>
             <div className="flex items-center justify-between mb-4">
               <h4 className="font-semibold text-gray-900">Items Breakdown</h4>

@@ -41,7 +41,6 @@ export default function ExpenseFiltersBar({
 
   return (
     <div className="flex flex-col lg:flex-row w-full items-center justify-between gap-4">
-      {/* LEFT: Search */}
       <Input
         placeholder="Cari Pengeluaran"
         value={search}
@@ -50,7 +49,6 @@ export default function ExpenseFiltersBar({
       />
 
       <div className="flex items-center gap-3 lg:w-auto">
-        {/* Category Dropdown */}
         <select
           value={category}
           onChange={(e) => setCategory(e.target.value)}
@@ -59,8 +57,6 @@ export default function ExpenseFiltersBar({
             <option key={c}>{c}</option>
           ))}
         </select>
-
-        {/* Sort By */}
         <select
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value)}
@@ -69,8 +65,6 @@ export default function ExpenseFiltersBar({
             <option key={s}>{s}</option>
           ))}
         </select>
-
-        {/* Date Range Picker */}
         <div className="">
           <DateRangePickerPopover value={dateRange} onChange={setDateRange} />
         </div>

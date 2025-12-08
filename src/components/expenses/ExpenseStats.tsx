@@ -2,9 +2,7 @@
 import { TrendingUp, TrendingDown, DollarSign, CreditCard } from "lucide-react";
 import { Card, CardContent } from "@/src/components/ui/card";
 import { formatRupiah } from "@/src/utils/formatRupiah";
-import { DateRange } from "react-day-picker"; // Import DateRange
-
-// Definisikan tipe props yang akan diterima
+import { DateRange } from "react-day-picker"; 
 type ExpenseStatsProps = {
   stats: {
     totalSpent: number;
@@ -12,18 +10,14 @@ type ExpenseStatsProps = {
     totalTransactions: number;
     highestCategory: { name: string } | null;
   } | null;
-  // dateRange diterima tapi tidak digunakan di sini, hanya untuk konsistensi
   dateRange?: DateRange;
 };
 
-// Ubah fungsi menjadi menerima props `stats`
 export default function ExpenseStats({ stats }: ExpenseStatsProps) {
-  // HAPUS SEMUA LOGIC useEffect dan useState LAMA
 
   if (!stats)
     return (
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        {/* Tampilkan Placeholder atau Loading State */}
         <Card>
           <CardContent className="p-5">Loading Stats...</CardContent>
         </Card>
@@ -39,12 +33,11 @@ export default function ExpenseStats({ stats }: ExpenseStatsProps) {
       </div>
     );
 
-  // Karena `stats` sudah pasti ada (jika tidak, return null), kita bisa destructure
   const { totalSpent, avgDaily, totalTransactions, highestCategory } = stats;
 
   const cards = [
     {
-      title: "Total Spent", // Ubah label agar lebih dinamis, bukan "This Month"
+      title: "Total Spent",
       value: formatRupiah(totalSpent),
       icon: DollarSign,
       color: "from-blue-500 to-cyan-500",

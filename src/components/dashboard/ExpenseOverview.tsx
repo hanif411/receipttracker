@@ -1,4 +1,3 @@
-// components/dashboard/ExpenseOverview.tsx
 import { TrendingUp, TrendingDown, DollarSign } from "lucide-react";
 import { Card, CardContent } from "@/src/components/ui/card";
 import { getDashboardStats } from "@/src/features/dashboard/dashboard";
@@ -6,7 +5,6 @@ import { useEffect, useState } from "react";
 import { createClient } from "@/src/lib/supabase/client";
 import { formatRupiah } from "@/src/utils/formatRupiah";
 import { stat } from "fs";
-import { getMonth } from "date-fns";
 
 export default function ExpenseOverview() {
   const [stats, setStats] = useState<any>(null);

@@ -7,13 +7,6 @@ import { formatRupiah } from "@/src/utils/formatRupiah";
 import { PieChart } from "lucide-react";
 import { Button } from "../ui/button";
 
-type CategoryChart = {
-  name: string;
-  value: number;
-  total_spent: number;
-  color: string;
-};
-
 function SpendingByCategory() {
   const supabase = createClient();
   const [chartData, setChartData] = useState<
@@ -32,8 +25,6 @@ function SpendingByCategory() {
       } = await supabase.auth.getUser();
 
       if (!user) return;
-
-      // Ambil dari dashboard stats
       const stats = await getDashboardStats(user.id);
       if (!stats) return;
 

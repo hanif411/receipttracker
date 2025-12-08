@@ -1,5 +1,5 @@
 "use client";
-import { Receipt, Edit, Trash2, Eye, MoreVertical } from "lucide-react";
+import {  Edit, Trash2, Eye, MoreVertical } from "lucide-react";
 import { Button } from "@/src/components/ui/button";
 import { Card, CardContent } from "@/src/components/ui/card";
 import {
@@ -122,14 +122,12 @@ export default function ExpenseTable({
         query = query.eq("category_id", categoryId);
       }
 
-      // date range filters
       if (isCompleteRange(dateRange)) {
         query = query
           .gte("date", toIsoDate(dateRange!.from)!)
           .lte("date", toIsoDate(dateRange!.to)!);
       }
 
-      // sorting
       if (sortBy === "Terbaru")
         query = query.order("date", { ascending: false });
       else if (sortBy === "Terlama")
@@ -139,7 +137,6 @@ export default function ExpenseTable({
       else if (sortBy === "Termurah")
         query = query.order("total_amount", { ascending: true });
 
-      // search
       if (search && search.trim() !== "") {
         query = query.ilike("merchant_name", `%${search}%`);
       }
@@ -173,7 +170,7 @@ export default function ExpenseTable({
 
   useEffect(() => {
     if (dateRange?.from || dateRange?.to) {
-      if (!isCompleteRange(dateRange)) return; // stop dulu, belum lengkap
+      if (!isCompleteRange(dateRange)) return; 
     }
     fetchExpenses();
   }, [fetchExpenses, dateRange]);
@@ -304,8 +301,6 @@ export default function ExpenseTable({
             </Button>
           </div>
         </div>
-
-        {/* Pagination */}
         {totalPages > 1 && (
           <div className="flex items-center justify-between p-4 border-t border-gray-200">
             <div className="text-sm text-gray-500">

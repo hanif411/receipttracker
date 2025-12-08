@@ -9,18 +9,17 @@ export default function ReceiptCamera({
   onCapture: (file: File) => void;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [stream, setStream] = useState<MediaStream | null>(null); // Default ke kamera belakang (environment)
+  const [stream, setStream] = useState<MediaStream | null>(null); 
   const [facingMode, setFacingMode] = useState<"user" | "environment">(
     "environment"
-  ); // Fungsi cleanup: Mematikan semua track di stream yang ada
+  );
 
   const stopCurrentStream = useCallback((currentStream: MediaStream | null) => {
     currentStream?.getTracks().forEach((track) => track.stop());
-  }, []); // Fungsi utama untuk mendapatkan stream kamera
+  }, []); 
 
   const setupCamera = useCallback(
     async (mode: "user" | "environment") => {
-      // 1. Matikan stream yang sedang aktif (penting untuk ganti kamera)
       stopCurrentStream((videoRef.current?.srcObject as MediaStream) || null);
 
       try {
@@ -42,25 +41,22 @@ export default function ReceiptCamera({
         }
       } catch (error) {
         console.error("Error setting up camera:", error);
-        setStream(null); // Pastikan state stream direset jika gagal
+        setStream(null); 
       }
     },
     [stopCurrentStream]
-  ); // EFFECT 1: Inisialisasi dan Ganti Kamera
+  ); 
 
   useEffect(() => {
     setupCamera(facingMode);
-  }, [facingMode, setupCamera]); // Dipanggil ulang setiap kali facingMode berubah // EFFECT 2: Cleanup saat komponen di-unmount (hanya sekali)
-
+  }, [facingMode, setupCamera]); 
   useEffect(() => {
     return () => {
-      // Pastikan stream dimatikan saat meninggalkan halaman
       stopCurrentStream(stream);
     };
-  }, [stopCurrentStream, stream]); // Fungsi untuk mengganti mode kamera
-
+  }, [stopCurrentStream, stream]);
   const toggleFacingMode = () => {
-    setFacingMode((prevMode) => (prevMode === "user" ? "environment" : "user")); // Perubahan state ini akan memicu useEffect di atas
+    setFacingMode((prevMode) => (prevMode === "user" ? "environment" : "user")); 
   };
 
   const handleCapture = () => {
@@ -79,7 +75,7 @@ export default function ReceiptCamera({
         type: "image/jpeg",
       });
       onCapture(file);
-    }); // Matikan stream setelah capture
+    });
 
     stopCurrentStream(stream);
   };

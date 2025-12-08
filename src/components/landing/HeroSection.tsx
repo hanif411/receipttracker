@@ -31,10 +31,10 @@ export function HeroSection() {
             <div className="w-full h-auto md:h-[500px] bg-primary justify-center rounded-lg flex flex-col relative overflow-hidden">
               <div className="p-10 md:p-20 text-left max-w-xl flex flex-col justify-center z-10">
                 <h1 className="text-3xl md:text-5xl text-white mb-6">
-                  Take your finances to the next levels!
+                  Catat semua pengeluaran anda
                 </h1>
                 <span className="text-lg md:text-xl text-white opacity-90">
-                  Don't hesitate, money matters.
+                  Cukup foto struk ai akan memasukkan pengeluaranmu
                 </span>
               </div>
               <div className="absolute right-0 bottom-0 w-1/2 h-full md:w-[45%] md:h-[90%] pointer-events-none">

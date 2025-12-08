@@ -2,12 +2,10 @@
 import ExpenseDetailHeader from "@/src/components/expense-detail/ExpenseDetailHeader";
 import ExpenseInfo from "@/src/components/expense-detail/ExpenseInfo";
 import ReceiptViewer from "@/src/components/expense-detail/ReceiptViewer";
-import { Card, CardContent } from "@/src/components/ui/card";
 import { Button } from "@/src/components/ui/button";
-import { ArrowLeft, Share2, Printer, Download } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import ExpenseInfoUser from "@/src/components/expense-detail/ExpenseInfoUser";
 import RelatedActionx from "@/src/components/expense-detail/RelatedActionx";
 
 export default function ExpenseDetailPage() {
@@ -35,21 +33,14 @@ export default function ExpenseDetailPage() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Main Content - 2/3 width */}
           <div className="lg:col-span-2 space-y-6">
-            {/* Receipt/Info Section */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <ReceiptViewer hasReceipt={true} expenseId={id as string} />
 
               <ExpenseInfo expenseId={id as string} />
             </div>
           </div>
-
-          {/* Sidebar - 1/3 width */}
           <div className="space-y-6">
-            {/* Expense Metadata */}
-            <ExpenseInfoUser />
-            {/* Related Actions */}
             <RelatedActionx expenseId={id as string} />
           </div>
         </div>

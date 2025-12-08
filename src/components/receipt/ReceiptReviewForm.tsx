@@ -1,11 +1,7 @@
-// components/receipt/ReceiptReviewForm.tsx - FIXED MOBILE VERSION
 "use client";
 
 import { useEffect, useState } from "react";
 import {
-  Edit2,
-  Check,
-  ChevronLeft,
   Calendar,
   Store,
   Tag,
@@ -15,7 +11,6 @@ import { Button } from "@/src/components/ui/button";
 import { Card, CardContent } from "@/src/components/ui/card";
 import { Input } from "@/src/components/ui/input";
 import { Label } from "@/src/components/ui/label";
-import { Textarea } from "@/src/components/ui/textarea";
 import {
   Select,
   SelectContent,
@@ -192,7 +187,6 @@ export default function ReceiptReviewForm({
               <div className="space-y-2">
                 {formData.items.map((item, index) => (
                   <div key={index} className="p-3 border rounded-lg space-y-3">
-                    {/* Item Name */}
                     <Input
                       value={item.name}
                       onChange={(e) =>
@@ -201,10 +195,7 @@ export default function ReceiptReviewForm({
                       placeholder="Item name"
                       className="w-full"
                     />
-
-                    {/* Quantity & Price - Mobile: stack, Desktop: flex */}
                     <div className="flex flex-col sm:flex-row gap-1">
-                      {/* Quantity */}
                       <div className="flex-1">
                         <Label className="text-sm text-gray-500 mb-1 block">
                           Quantity
@@ -220,7 +211,6 @@ export default function ReceiptReviewForm({
                         />
                       </div>
 
-                      {/* Price */}
                       <div className="flex-1">
                         <Label className="text-sm text-gray-500 mb-1 block">
                           Price
@@ -243,7 +233,6 @@ export default function ReceiptReviewForm({
                       </div>
                     </div>
 
-                    {/* Subtotal & Remove Button */}
                     <div className="flex items-center justify-between pt-1 border-t">
                       <div>
                         <p className="text-sm text-gray-500">Subtotal</p>

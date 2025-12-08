@@ -1,4 +1,3 @@
-// src/components/common/DateRangePicker.tsx (REVISI FINAL)
 "use client";
 
 import { useState } from "react";
@@ -21,7 +20,6 @@ import { Calendar } from "@/src/components/ui/calendar";
 import { Button } from "@/src/components/ui/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-// Helper function for classNames
 function cn(...classes: (string | boolean | undefined)[]) {
   return classes.filter(Boolean).join(" ");
 }
@@ -35,15 +33,13 @@ type Props = {
 export default function DateRangePicker({ value, onChange, onClose }: Props) {
   const [tab, setTab] = useState<"custom" | "month" | "year">("custom");
   const [currentMonth, setCurrentMonth] = useState<Date>(new Date());
-  const [currentYearRange, setCurrentYearRange] = useState<Date>(new Date()); // setRange memanggil onChange (untuk update parent state) DAN onClose (untuk menutup popover)
-
+  const [currentYearRange, setCurrentYearRange] = useState<Date>(new Date()); 
   const setRange = (from: Date, to: Date) => {
     onChange({ from, to });
   };
 
   const today = new Date();
-  const currentYear = today.getFullYear(); // Preset handlers
-
+  const currentYear = today.getFullYear(); 
   const presets = {
     mingguIni: () => {
       const from = startOfWeek(today, { weekStartsOn: 1 });
@@ -85,7 +81,7 @@ export default function DateRangePicker({ value, onChange, onClose }: Props) {
       from.setDate(today.getDate() + 1);
       setRange(from, today);
     },
-  }; // Month selection
+  }; 
 
   const handleMonthSelect = (monthIndex: number) => {
     const from = startOfMonth(
@@ -93,14 +89,13 @@ export default function DateRangePicker({ value, onChange, onClose }: Props) {
     );
     const to = endOfMonth(from);
     setRange(from, to);
-  }; // Year selection
+  }; 
 
   const handleYearSelect = (year: number) => {
     const from = startOfYear(new Date(year, 0, 1));
     const to = endOfYear(new Date(year, 11, 31));
     setRange(from, to);
-  }; // ... (Year and Month navigation functions tetap sama)
-
+  }; 
   const navigateMonth = (direction: "prev" | "next") => {
     setCurrentMonth((prev) =>
       direction === "prev" ? subMonths(prev, 1) : addMonths(prev, 1)
@@ -113,20 +108,17 @@ export default function DateRangePicker({ value, onChange, onClose }: Props) {
     );
   };
 
-  // Get current displayed year range
   const getYearRange = () => {
     const startYear = Math.floor(currentYearRange.getFullYear() / 10) * 10;
     return `${startYear} – ${startYear + 9}`;
   };
 
-  // Get years for current decade
   const getYearsForDecade = () => {
     const startYear = Math.floor(currentYearRange.getFullYear() / 10) * 10;
     return Array.from({ length: 10 }, (_, i) => startYear + i);
   };
   return (
     <div className="border rounded-lg p-4 bg-white shadow-lg">
-            {/* Tabs */}     {" "}
       <div className="flex gap-1 mb-4 p-1 bg-gray-100 rounded-md">
         <Button
           variant={tab === "custom" ? "default" : "ghost"}
@@ -150,7 +142,6 @@ export default function DateRangePicker({ value, onChange, onClose }: Props) {
           Tahun
         </Button>
       </div>
-            {/* CUSTOM RANGE (Calendar) */}     {" "}
       {tab === "custom" && (
         <div className="space-y-1">
           <Calendar
@@ -164,10 +155,8 @@ export default function DateRangePicker({ value, onChange, onClose }: Props) {
           />
         </div>
       )}
-      {/* ... (MONTH SELECTION dan YEAR SELECTION) ... */}
       {tab === "month" && (
         <div className="space-y-4">
-          {/* Month Navigation */}
           <div className="flex items-center justify-between">
             <ChevronLeft
               className="h-4 w-4 text-gray-500 cursor-pointer"
@@ -182,7 +171,6 @@ export default function DateRangePicker({ value, onChange, onClose }: Props) {
             />
           </div>
 
-          {/* Month Grid - 3 kolom */}
           <div className="grid grid-cols-3 gap-2">
             {[
               "Jan",
@@ -225,7 +213,6 @@ export default function DateRangePicker({ value, onChange, onClose }: Props) {
       )}
       {tab === "year" && (
         <div className="space-y-4">
-          {/* Year Navigation */}
           <div className="flex items-center justify-between">
             <ChevronLeft
               className="h-4 w-4 text-gray-500 cursor-pointer"
@@ -238,7 +225,6 @@ export default function DateRangePicker({ value, onChange, onClose }: Props) {
             />
           </div>
 
-          {/* Year Grid - 3 kolom */}
           <div className="grid grid-cols-3 gap-2">
             {getYearsForDecade().map((year) => {
               const isCurrentYear = year === currentYear;

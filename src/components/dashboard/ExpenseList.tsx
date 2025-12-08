@@ -78,17 +78,13 @@ export default function ExpenseList({ dateRange }: Props) {
         )
         .order("date", { ascending: false })
         .limit(5);
-
-      // --- LOGIC BARU untuk filter Date Range ---
       if (dateRange?.from && dateRange?.to) {
         query = query
           .gte("date", dateRange.from.toISOString().split("T")[0])
           .lte("date", dateRange.to.toISOString().split("T")[0]);
       }
-      // ------------------------------------------
 
       const { data, error } = await query;
-      // ... (logic error dan setExpenses sama)
 
       if (error) {
         console.error("Error fetching expenses:", error);
@@ -101,28 +97,6 @@ export default function ExpenseList({ dateRange }: Props) {
 
     fetchExpenses();
 
-    // Hapus logic realtime subscription (atau tambahkan filter date range di situ)
-    // Untuk mempermudah, kita fokus hanya pada fetch data.
-    // Jika Anda ingin realtime, Anda perlu logic yang lebih kompleks.
-    /*
-    const channel = supabase
-      .channel("expenses-change")
-      .on(
-        "postgres_changes",
-        {
-          event: "*",
-          schema: "public",
-          table: "expenses",
-        },
-        () => {
-          fetchExpenses();
-        }
-      )
-      .subscribe();
-    return () => {
-      supabase.removeChannel(channel);
-    };
-    */
   }, [supabase, dateRange]);
 
   if (loading) return <p className="p-4">Loading...</p>;

@@ -49,7 +49,6 @@ function RelatedActionx({ expenseId }: RelatedActionProps) {
         </h3>
 
         <div className="space-y-3">
-          {/* ⛔ Jangan render dialog kalau datanya belum ada */}
           {expense && (
             <EditExpenseDialog
               expense={expense}

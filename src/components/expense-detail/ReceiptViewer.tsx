@@ -105,7 +105,6 @@ export default function ReceiptViewer({
             </div>
           ) : hasReceipt && receiptUrl ? (
             <>
-              {/* Receipt Image Viewer */}
               <div className="relative w-full max-w-md overflow-hidden rounded-xl border-2 border-gray-100 bg-white shadow-sm">
                 <div className="aspect-[4/5] relative">
                   <img
@@ -114,11 +113,8 @@ export default function ReceiptViewer({
                     className="w-full h-full object-contain transition-transform duration-200"
                     style={{ transform: `scale(${zoom})` }}
                   />
-
-                  {/* Overlay Gradient */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none" />
 
-                  {/* Merchant Info Overlay */}
                   <div className="absolute bottom-4 left-0 right-0 text-center">
                     <div className="inline-flex items-center gap-2 bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full">
                       <div className="w-3 h-3 rounded-full bg-green-500"></div>
@@ -130,7 +126,6 @@ export default function ReceiptViewer({
                 </div>
               </div>
 
-              {/* Zoom Controls */}
               {zoom > 1 && (
                 <div className="mt-4 flex items-center gap-3">
                   <Button
@@ -147,7 +142,6 @@ export default function ReceiptViewer({
               )}
             </>
           ) : (
-            /* No Receipt State */
             <div className="text-center py-12">
               <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-r from-gray-100 to-gray-200 flex items-center justify-center">
                 <Receipt className="h-10 w-10 text-gray-400" />

@@ -1,4 +1,3 @@
-// components/expense-detail/ExpenseDetailHeader.tsx
 import { ArrowLeft, MoreVertical } from "lucide-react";
 import { Button } from "@/src/components/ui/button";
 import Link from "next/link";

@@ -1,4 +1,3 @@
-// src/components/common/DateRangePickerPopover.tsx (REVISI FINAL)
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
@@ -20,9 +19,8 @@ type Props = {
 };
 
 export default function DateRangePickerPopover({ value, onChange }: Props) {
-  const [open, setOpen] = useState(false); // State internal untuk draft/pilihan sementara
-  const [draftValue, setDraftValue] = useState<DateRange | undefined>(value); // ✨ PERBAIKAN: Sinkronisasi TEPAT saat 'value' berubah ATAU Popover dibuka/ditutup. // Ini akan mereset draft ke nilai terakhir yang committed, memenuhi syarat reset pada reopen.
-
+  const [open, setOpen] = useState(false);
+  const [draftValue, setDraftValue] = useState<DateRange | undefined>(value);
   useEffect(() => {
     setDraftValue(value);
   }, [value, open]);
@@ -37,12 +35,11 @@ export default function DateRangePickerPopover({ value, onChange }: Props) {
       : "Pilih tanggal";
 
   const handleDateChange = (v: DateRange | undefined) => {
-    // 1. Update draft state (untuk tampilan di kalender)
-    setDraftValue(v); // 2. Hanya panggil onChange dan tutup jika rentang sudah LENGKAP.
+    setDraftValue(v);
 
     if (v?.from && v?.to) {
-      onChange(v); // Commit range lengkap ke parent state
-    } // Jika hanya v.from terisi, Popover tetap terbuka, dan kita tidak panggil onChange. // Ini memenuhi syarat "TETAP TERBUKA saat Tgl 1 dipilih".
+      onChange(v);
+    }
   };
 
   const handleClose = useCallback(() => {
@@ -60,7 +57,7 @@ export default function DateRangePickerPopover({ value, onChange }: Props) {
         </Button>
       </PopoverTrigger>
       <PopoverContent side="bottom" align="end" className="p-0">
-        <DateRangePicker // Gunakan draftValue untuk tampilan Calendar/input
+        <DateRangePicker
           value={draftValue}
           onChange={handleDateChange}
           onClose={handleClose}

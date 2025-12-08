@@ -79,9 +79,7 @@ export default function DashboardHeader() {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-white">
       <div className="container mx-auto flex h-16 items-center justify-between px-4 max-w-7xl">
-        {/* Left: Brand & Mobile Menu Button */}
         <div className="flex items-center gap-3">
-          {/* Mobile Menu Button */}
           <Button
             variant="ghost"
             size="icon"
@@ -93,16 +91,12 @@ export default function DashboardHeader() {
               <Menu className="h-5 w-5" />
             )}
           </Button>
-
-          {/* Brand */}
           <div className="flex items-center gap-2">
             <div className="h-8 w-8 rounded-lg bg-gradient-to-r from-blue-500 to-purple-600" />
             <span className="text-lg font-bold text-gray-900 hidden sm:block">
               ExpenseTracker
             </span>
           </div>
-
-          {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-1 ml-4">
             <Button
               variant={"ghost"}
@@ -118,10 +112,7 @@ export default function DashboardHeader() {
             </Button>
           </div>
         </div>
-
-        {/* Right: Actions */}
         <div className="flex items-center gap-2">
-          {/* + Pengeluaran Button - Always visible */}
           <div className="relative">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -150,7 +141,6 @@ export default function DashboardHeader() {
             </DropdownMenu>
           </div>
 
-          {/* Desktop User Menu */}
           <div className="hidden md:block">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -191,13 +181,11 @@ export default function DashboardHeader() {
         </div>
       </div>
 
-      {/* Mobile Menu (Slide In) */}
       <div
         className={`md:hidden fixed top-16 left-0 right-0 h-[calc(100vh-4rem)] bg-white z-50 shadow-lg transform transition-transform duration-300 ease-in-out ${
           isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"
         }`}>
         <div className="flex flex-col h-full">
-          {/* Mobile Navigation */}
           <div className="flex-1 p-4 space-y-2">
             <Button
               variant="ghost"
@@ -216,7 +204,6 @@ export default function DashboardHeader() {
             </Button>
           </div>
 
-          {/* Mobile User Section */}
           <div className="border-t p-4">
             <div className="flex items-center gap-3 mb-4">
               <div className="h-10 w-10 rounded-full bg-gradient-to-r from-blue-400 to-cyan-400 flex items-center justify-center">
@@ -249,7 +236,6 @@ export default function DashboardHeader() {
         </div>
       </div>
 
-      {/* Backdrop Overlay */}
       {isMobileMenuOpen && (
         <div
           className="md:hidden fixed inset-0 top-16 bg-black/50 z-40"
