@@ -32,30 +32,6 @@ export default function ExpenseDetailPage() {
               </Button>
             </Link>
           </div>
-
-          <div className="flex items-center gap-2">
-            <Button
-              variant="outline"
-              size="sm"
-              className="gap-2 border-gray-300">
-              <Share2 className="h-4 w-4" />
-              Share
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              className="gap-2 border-gray-300">
-              <Printer className="h-4 w-4" />
-              Print
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              className="gap-2 border-gray-300">
-              <Download className="h-4 w-4" />
-              Export
-            </Button>
-          </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">

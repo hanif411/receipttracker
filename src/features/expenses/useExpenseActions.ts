@@ -5,7 +5,7 @@ import { toast } from "sonner";
 export function useExpenseActions() {
   const [loading, setLoading] = useState(false);
 
-  const handleDelete = async (id: number, onSuccess?: () => void) => {
+  const handleDelete = async (id: string, onSuccess?: () => void) => {
     setLoading(true);
     const { error } = await deleteExpense(id);
     setLoading(false);

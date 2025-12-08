@@ -9,7 +9,7 @@ import { Footer } from "@/src/components/landing/Footer";
 export default function LandingPage() {
   return (
     <div className="w-full bg-white">
-      <div className="min-h-screen flex flex-col justify-center items-center mx-20">
+      <div className="min-h-screen flex flex-col justify-center items-center xl:mx-20">
         <header className="sticky top-0 z-10 w-full backdrop-blur-md border-b bg-white/80">
           <div className="container mx-auto px-4 flex justify-between items-center h-16">
             <div className="text-2xl font-bold text-primary">ReceiptAI</div>

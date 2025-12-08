@@ -1,6 +1,7 @@
+// components/receipt/ReceiptReviewForm.tsx - FIXED MOBILE VERSION
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Edit2,
   Check,
@@ -8,7 +9,7 @@ import {
   Calendar,
   Store,
   Tag,
-  DollarSign,
+  Trash2,
 } from "lucide-react";
 import { Button } from "@/src/components/ui/button";
 import { Card, CardContent } from "@/src/components/ui/card";
@@ -83,116 +84,65 @@ export default function ReceiptReviewForm({
     setFormData({ ...formData, items: newItems });
   };
 
+  useEffect(() => {
+    const total = formData.items.reduce(
+      (acc, item) => acc + item.quantity * item.price,
+      0
+    );
+
+    setFormData((prev) => ({
+      ...prev,
+      total_amount: total,
+    }));
+  }, [formData.items]);
+
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <Button variant="ghost" onClick={onBack} className="gap-2">
-          <ChevronLeft className="h-4 w-4" />
-          Back to Upload
-        </Button>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Left Column - Form */}
-        <div className="lg:col-span-2 space-y-6">
-          {/* Merchant & Date */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <Card>
-              <CardContent className="pt-6">
-                <div className="flex items-center justify-between mb-4">
-                  <Label className="flex items-center gap-2 font-medium">
-                    <Store className="h-4 w-4" />
-                    Merchant
-                  </Label>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() =>
-                      setEditingField(
-                        editingField === "merchant" ? null : "merchant"
-                      )
-                    }>
-                    <Edit2 className="h-4 w-4" />
-                  </Button>
-                </div>
-
-                {editingField === "merchant" ? (
-                  <div className="space-y-2">
-                    <Input
-                      value={formData.merchant_name}
-                      onChange={(e) =>
-                        setFormData({
-                          ...formData,
-                          merchant_name: e.target.value,
-                        })
-                      }
-                      className="w-full"
-                    />
-                    <Button
-                      size="sm"
-                      onClick={() => setEditingField(null)}
-                      className="gap-2">
-                      <Check className="h-4 w-4" />
-                      Done
-                    </Button>
-                  </div>
-                ) : (
-                  <p className="text-lg font-medium">
-                    {formData.merchant_name}
-                  </p>
-                )}
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardContent className="pt-6">
-                <div className="flex items-center justify-between mb-4">
-                  <Label className="flex items-center gap-2 font-medium">
-                    <Calendar className="h-4 w-4" />
-                    Date
-                  </Label>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() =>
-                      setEditingField(editingField === "date" ? null : "date")
-                    }>
-                    <Edit2 className="h-4 w-4" />
-                  </Button>
-                </div>
-
-                {editingField === "date" ? (
-                  <div className="space-y-2">
-                    <Input
-                      type="date"
-                      value={formData.date}
-                      onChange={(e) =>
-                        setFormData({ ...formData, date: e.target.value })
-                      }
-                      className="w-full"
-                    />
-                    <Button
-                      size="sm"
-                      onClick={() => setEditingField(null)}
-                      className="gap-2">
-                      <Check className="h-4 w-4" />
-                      Done
-                    </Button>
-                  </div>
-                ) : (
-                  <p className="text-lg font-medium">
-                    {format(new Date(formData.date), "MMM dd, yyyy")}
-                  </p>
-                )}
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Category */}
+      <div className="space-y-6">
+        <div className="grid">
           <Card>
-            <CardContent className="pt-6">
-              <div className="flex items-center justify-between mb-4">
+            <CardContent>
+              <div className="flex items-center mb-1 justify-between">
+                <Label className="flex items-center gap-2 font-medium">
+                  <Store className="h-4 w-4" />
+                  Merchant
+                </Label>
+              </div>
+
+              <div className="space-y-2">
+                <Input
+                  value={formData.merchant_name}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      merchant_name: e.target.value,
+                    })
+                  }
+                  className="w-full"
+                />
+              </div>
+            </CardContent>
+            <CardContent>
+              <div className="flex items-center justify-between mb-1">
+                <Label className="flex items-center font-medium">
+                  <Calendar className="h-4 w-4" />
+                  Date
+                </Label>
+              </div>
+
+              <div className="space-y-2">
+                <Input
+                  type="date"
+                  value={formData.date}
+                  onChange={(e) =>
+                    setFormData({ ...formData, date: e.target.value })
+                  }
+                  className="w-full"
+                />
+              </div>
+            </CardContent>
+            <CardContent>
+              <div className="flex items-center justify-between mb-1">
                 <Label className="flex items-center gap-2 font-medium">
                   <Tag className="h-4 w-4" />
                   Category
@@ -231,33 +181,34 @@ export default function ReceiptReviewForm({
                 </SelectContent>
               </Select>
             </CardContent>
-          </Card>
-
-          {/* Items List */}
-          <Card>
-            <CardContent className="pt-6">
-              <div className="flex items-center justify-between mb-4">
+            <CardContent>
+              <div className="flex items-center justify-between mb-1">
                 <h3 className="text-lg font-medium">Items</h3>
                 <Button variant="outline" size="sm" onClick={addItem}>
                   + Add Item
                 </Button>
               </div>
 
-              <div className="space-y-4">
+              <div className="space-y-2">
                 {formData.items.map((item, index) => (
-                  <div
-                    key={index}
-                    className="flex items-center gap-4 p-3 border rounded-lg">
-                    <div className="flex-1">
-                      <Input
-                        value={item.name}
-                        onChange={(e) =>
-                          updateItem(index, "name", e.target.value)
-                        }
-                        placeholder="Item name"
-                        className="mb-2"
-                      />
-                      <div className="flex gap-2">
+                  <div key={index} className="p-3 border rounded-lg space-y-3">
+                    {/* Item Name */}
+                    <Input
+                      value={item.name}
+                      onChange={(e) =>
+                        updateItem(index, "name", e.target.value)
+                      }
+                      placeholder="Item name"
+                      className="w-full"
+                    />
+
+                    {/* Quantity & Price - Mobile: stack, Desktop: flex */}
+                    <div className="flex flex-col sm:flex-row gap-1">
+                      {/* Quantity */}
+                      <div className="flex-1">
+                        <Label className="text-sm text-gray-500 mb-1 block">
+                          Quantity
+                        </Label>
                         <Input
                           type="number"
                           min="1"
@@ -265,111 +216,103 @@ export default function ReceiptReviewForm({
                           onChange={(e) =>
                             updateItem(index, "quantity", e.target.value)
                           }
-                          placeholder="Qty"
-                          className="w-20"
+                          className="w-full"
                         />
-                        <div className="flex-1 flex items-center">
-                          {/* <DollarSign className="h-4 w-4 text-gray-400 mr-2" /> */}
+                      </div>
+
+                      {/* Price */}
+                      <div className="flex-1">
+                        <Label className="text-sm text-gray-500 mb-1 block">
+                          Price
+                        </Label>
+                        <div className="relative">
+                          <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">
+                            Rp
+                          </span>
                           <Input
                             type="number"
-                            step="0.01"
+                            step="100"
                             value={item.price}
                             onChange={(e) =>
                               updateItem(index, "price", e.target.value)
                             }
-                            placeholder="Price"
-                            className="flex-1"
+                            className="pl-10 w-full"
+                            placeholder="0"
                           />
                         </div>
                       </div>
                     </div>
 
-                    <div className="text-right min-w-24">
-                      <p className="font-medium">
-                        {formatRupiah(item.quantity * item.price)}
-                      </p>
-                      <p className="text-sm text-gray-500">
-                        {formatRupiah(item.quantity * item.price)}
-                      </p>
-                    </div>
+                    {/* Subtotal & Remove Button */}
+                    <div className="flex items-center justify-between pt-1 border-t">
+                      <div>
+                        <p className="text-sm text-gray-500">Subtotal</p>
+                        <p className="font-medium">
+                          {formatRupiah(item.quantity * item.price)}
+                        </p>
+                      </div>
 
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => removeItem(index)}
-                      className="text-red-500 hover:text-red-600">
-                      Remove
-                    </Button>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => removeItem(index)}
+                        className="text-red-500 hover:text-red-600 hover:bg-red-50">
+                        <Trash2 className="h-4 w-4" />
+                        <span className="sr-only sm:not-sr-only sm:ml-2">
+                          Remove
+                        </span>
+                      </Button>
+                    </div>
                   </div>
                 ))}
               </div>
             </CardContent>
-          </Card>
 
-          {/* Notes */}
-          <Card>
-            <CardContent className="pt-6">
-              <Label className="font-medium mb-4 block">Additional Notes</Label>
-              <Textarea
-                value={formData.notes}
-                onChange={(e) =>
-                  setFormData({ ...formData, notes: e.target.value })
-                }
-                placeholder="Add any additional notes about this expense..."
-                rows={3}
-              />
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Right Column - Summary & Preview */}
-        <div className="space-y-6">
-          {/* Receipt Preview */}
-          {previewUrl && (
-            <Card>
-              <CardContent className="p-4">
-                <h3 className="font-medium mb-3">Receipt Preview</h3>
-                <img
-                  src={previewUrl}
-                  alt="Receipt"
-                  className="w-full rounded border max-h-64 object-contain"
-                />
-              </CardContent>
-            </Card>
-          )}
-
-          {/* Summary */}
-          <Card>
-            <CardContent className="">
-              <div className="flex justify-between text-lg font-bold">
-                <span>Total</span>
-                <span>{formatRupiah(formData.total_amount)}</span>
+            <CardContent>
+              <div>
+                <div className="flex justify-between">
+                  <span className="text-gray-600">Items</span>
+                  <span>{formData.items.length}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-gray-600">Subtotal</span>
+                  <span>{formatRupiah(formData.total_amount)}</span>
+                </div>
+                <div className="border-t pt-3">
+                  <div className="flex justify-between text-lg font-bold">
+                    <span>Total</span>
+                    <span>{formatRupiah(formData.total_amount)}</span>
+                  </div>
+                </div>
               </div>
             </CardContent>
           </Card>
-
-          {/* Action Buttons */}
-          <div className="sticky bottom-0 bg-white p-4 border-t">
-            <div className="flex gap-3">
-              <Button variant="outline" className="flex-1" onClick={onBack}>
-                Cancel
-              </Button>
-              <Button
-                className="flex-1 bg-gradient-to-r from-blue-500 to-purple-600"
-                onClick={() => {
-                  onSave(formData);
-                }}
-                disabled={isSubmitting}>
-                {isSubmitting ? (
-                  <>
-                    <Spinner className="h-4 w-4 mr-2 animate-spin" />
-                    Saving...
-                  </>
-                ) : (
-                  "Save Expense"
-                )}
-              </Button>
-            </div>
+        </div>
+      </div>
+      <div className="space-y-6">
+        <div className="lg:static sticky bottom-0 bg-white dark:bg-gray-900 lg:bg-transparent p-4 lg:p-0 border-t lg:border-t-0 lg:mt-6">
+          <div className="flex flex-col sm:flex-row gap-3">
+            <Button
+              variant="outline"
+              className="flex-1 order-2 sm:order-1"
+              onClick={onBack}>
+              Cancel
+            </Button>
+            <Button
+              className="flex-1 order-1 sm:order-2"
+              onClick={() => {
+                onSave(formData);
+              }}
+              disabled={isSubmitting}>
+              {isSubmitting ? (
+                <>
+                  <Spinner className="h-4 w-4 mr-2 animate-spin" />
+                  Saving...
+                </>
+              ) : (
+                "Save Expense"
+              )}
+            </Button>
           </div>
         </div>
       </div>

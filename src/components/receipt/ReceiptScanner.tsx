@@ -1,16 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Camera, Upload, X, Check, Loader2, AlertCircle } from "lucide-react";
 import { Button } from "@/src/components/ui/button";
 import { Card, CardContent } from "@/src/components/ui/card";
 import {
-  ReceiptDialog,
-  ReceiptDialogTrigger,
-  ReceiptDialogContent,
-  ReceiptDialogHeader,
-  ReceiptDialogTitle,
-} from "@/src/components/ui/receipt-dialog";
+  Dialog,
+  DialogTrigger,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/src/components/ui/dialog";
 import {
   Tabs,
   TabsContent,
@@ -20,12 +20,19 @@ import {
 import ReceiptReviewForm from "./ReceiptReviewForm";
 import { toast } from "sonner";
 import { createClient } from "@/src/lib/supabase/client";
+import ReceiptCamera from "./ReceiptCamera";
 
-export default function ReceiptScanner() {
+export default function ReceiptScanner({
+  children,
+  mode = "scan",
+}: {
+  children?: React.ReactNode;
+  mode?: "scan" | "manual";
+}) {
   const [isOpen, setIsOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState<"upload" | "camera" | "review">(
-    "upload"
-  );
+  const [activeTab, setActiveTab] = useState<
+    "manual" | "upload" | "camera" | "review"
+  >(mode === "manual" ? "review" : "upload");
   const [isProcessing, setIsProcessing] = useState(false);
   const [extractedData, setExtractedData] = useState<any>(null);
   const [error, setError] = useState<string | null>(null);
@@ -41,7 +48,6 @@ export default function ReceiptScanner() {
     setSelectedFile(file);
     setIsProcessing(true);
     setError(null);
-    setActiveTab("review");
 
     const url = URL.createObjectURL(file);
     setPreviewUrl(url);
@@ -84,6 +90,8 @@ export default function ReceiptScanner() {
 
     const parsed = await res.json();
 
+    setActiveTab("review");
+
     try {
       setExtractedData(parsed);
     } catch (err) {
@@ -92,10 +100,6 @@ export default function ReceiptScanner() {
     } finally {
       setIsProcessing(false);
     }
-  };
-
-  const handleCameraCapture = () => {
-    console.log("Camera capture would be implemented here");
   };
 
   const handleSave = async (data: any) => {
@@ -179,39 +183,61 @@ export default function ReceiptScanner() {
       URL.revokeObjectURL(previewUrl);
     }
   };
+  useEffect(() => {
+    if (isOpen) {
+      setActiveTab(mode === "manual" ? "review" : "upload");
+    }
+    if (mode === "manual" && isOpen) {
+      setActiveTab("review");
+      setExtractedData({
+        merchant_name: "",
+        date: "",
+        total_amount: "",
+        category: "",
+        notes: "",
+        items: [],
+      });
+    }
+  }, [mode, isOpen]);
 
   return (
-    <ReceiptDialog open={isOpen} onOpenChange={setIsOpen}>
-      <ReceiptDialogTrigger asChild>
-        <Button
-          variant="outline"
-          className="flex flex-col items-center justify-center gap-2 h-auto py-4 border-gray-200 hover:bg-gray-50">
-          <Camera className="h-5 w-5" />
-          <div className="text-center">
-            <p className="font-medium text-sm">Scan Receipt</p>
-            <p className="text-xs text-gray-500">Take a photo</p>
-          </div>
-        </Button>
-      </ReceiptDialogTrigger>
+    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+      <DialogTrigger asChild>
+        {children ? (
+          children
+        ) : (
+          <Button
+            variant="outline"
+            className="flex flex-col items-center w-full justify-center gap-2 h-auto py-4 border-gray-200 hover:bg-gray-50">
+            <Camera className="h-5 w-5" />
+            <div className="text-center">
+              <p className="font-medium text-sm">Scan Receipt</p>
+              <p className="text-xs text-gray-500">Take a photo</p>
+            </div>
+          </Button>
+        )}
+      </DialogTrigger>
 
-      <ReceiptDialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
-        <ReceiptDialogHeader>
-          <ReceiptDialogTitle className="flex items-center gap-2">
+      <DialogContent className=" max-h-[90vh] overflow-y-auto">
+        <DialogHeader>
+          <DialogTitle className="flex items-center gap-2">
             <Camera className="h-5 w-5" />
             Scan Receipt
-          </ReceiptDialogTitle>
-        </ReceiptDialogHeader>
+          </DialogTitle>
+        </DialogHeader>
 
         <Tabs
           value={activeTab}
           onValueChange={(v: any) => setActiveTab(v)}
           className="mt-4">
           <TabsList className="grid grid-cols-3">
-            <TabsTrigger value="upload">Upload Photo</TabsTrigger>
-            <TabsTrigger value="camera">Take Photo</TabsTrigger>
-            <TabsTrigger value="review" disabled={!extractedData}>
-              Review
-            </TabsTrigger>
+            {mode === "scan" && (
+              <>
+                <TabsTrigger value="upload">Upload Photo</TabsTrigger>
+                <TabsTrigger value="camera">Take Photo</TabsTrigger>
+              </>
+            )}
+            <TabsTrigger value="review">Review</TabsTrigger>
           </TabsList>
 
           {/* Upload Tab */}
@@ -273,36 +299,7 @@ export default function ReceiptScanner() {
 
           {/* Camera Tab */}
           <TabsContent value="camera" className="space-y-4">
-            <Card className="p-4">
-              <CardContent className="p-4">
-                <div className="aspect-video bg-gray-100 rounded-lg flex items-center justify-center mb-4">
-                  <div className="text-caspect-videoenter">
-                    <Camera className="h-12 w-12 text-gray-400 mx-auto mb-2" />
-                    <p className="text-gray-500">
-                      Camera preview would appear here
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex gap-3">
-                  <Button className="flex-1" onClick={handleCameraCapture}>
-                    <Camera className="h-4 w-4 mr-2" />
-                    Capture Photo
-                  </Button>
-
-                  <Button
-                    variant="outline"
-                    className="flex-1"
-                    onClick={() => {
-                      document.getElementById("file-upload")?.click();
-                      setActiveTab("upload");
-                    }}>
-                    <Upload className="h-4 w-4 mr-2" />
-                    Upload Instead
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
+            <ReceiptCamera onCapture={handleFileUpload} />
           </TabsContent>
 
           {/* Review Tab */}
@@ -385,37 +382,7 @@ export default function ReceiptScanner() {
             ) : null}
           </TabsContent>
         </Tabs>
-
-        {/* AI Confidence Badge */}
-        {extractedData && (
-          <div className="mt-4 p-3 bg-blue-50 rounded-lg flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <div className="h-2 w-2 rounded-full bg-blue-500 animate-pulse" />
-              <span className="text-sm font-medium">
-                AI Extraction Confidence:
-              </span>
-              <span
-                className={`px-2 py-1 rounded text-xs font-bold ${
-                  extractedData.confidence > 0.9
-                    ? "bg-green-100 text-green-800"
-                    : extractedData.confidence > 0.7
-                    ? "bg-yellow-100 text-yellow-800"
-                    : "bg-red-100 text-red-800"
-                }`}>
-                {(extractedData.confidence * 100).toFixed(1)}%
-              </span>
-            </div>
-            <Button
-              size="sm"
-              variant="ghost"
-              onClick={() => {
-                console.log("Manual edit triggered");
-              }}>
-              Edit Manually
-            </Button>
-          </div>
-        )}
-      </ReceiptDialogContent>
-    </ReceiptDialog>
+      </DialogContent>
+    </Dialog>
   );
 }

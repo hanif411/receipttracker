@@ -6,7 +6,7 @@ export const getExpenseById = async (id: number) => {
   return await supabase.from("expenses").select("*").eq("id", id).single();
 };
 
-export const deleteExpense = async (id: number) => {
+export const deleteExpense = async (id: string) => {
   return await supabase.from("expenses").delete().eq("id", id);
 };
 
