@@ -21,6 +21,7 @@ import ReceiptReviewForm from "./ReceiptReviewForm";
 import { toast } from "sonner";
 import { createClient } from "@/src/lib/supabase/client";
 import ReceiptCamera from "./ReceiptCamera";
+import { useRouter } from "next/navigation";
 
 export default function ReceiptScanner({
   children,
@@ -41,7 +42,7 @@ export default function ReceiptScanner({
   const [publicUrl, setPublicUrl] = useState<string | null>(null);
 
   const supabase = createClient();
-
+  const router = useRouter();
   const handleFileUpload = async (file: File) => {
     if (!file) return toast.warning("Pilih file dulu bro");
 
@@ -169,6 +170,8 @@ export default function ReceiptScanner({
 
     toast.success("Expense berhasil disimpan!");
     setIsOpen(false);
+    router.push(`/expenses/${expense.id}`);
+
     resetForm();
   };
 
